@@ -59,8 +59,8 @@ bash MR/00-MR-Pipeline.sh
 | `ReverseMR`                         | Reverse MR: PrCa → T2D                    | `bash ReverseMR/00-ReverseMR-Pipeline.sh`                                                 |
 | `MVMR_BMI_adjusted`                 | BMI-adjusted multivariable MR             | `bash MVMR_BMI_adjusted/00-MVMR_BMI_adjusted-Pipeline.sh`                                 |
 | `MR_Exclude_SexHetIVs`              | Exclude sex-heterogeneous T2D instruments | `bash MR_Exclude_SexHetIVs/00-MR_Exclude_SexHetIVs-Pipeline.sh`                           |
-| `MaleOnlyMR`                       | Male-only MR in both directions           | `bash MaleOnlyMR/00-MaleOnlyMR-Pipeline.sh`                                                |
-| `MR_EAS_MetaSubtract`               | East Asian MR after removing BBJ overlap  | `bash MR_EAS_MetaSubtract/00-MR_EAS_MetaSubtract-Pipeline.sh`                             |
+| `MaleOnlyMR`                       | MR using male-only T2D GWAS           | `bash MaleOnlyMR/00-MaleOnlyMR-Pipeline.sh`                                                |
+| `MR_EAS_MetaSubtract`               | East Asian MR using BBJ-subtracted T2D and PrCa GWAS  | `bash MR_EAS_MetaSubtract/00-MR_EAS_MetaSubtract-Pipeline.sh`                             |
 | `MediationAnalysis_CardioMetabolic` | Cardiometabolic mediation                 | `bash MediationAnalysis_CardioMetabolic/00-MediationAnalysis_CardioMetabolic-Pipeline.sh` |
 | `MediationAnalysis_SexHormones`     | Sex-hormone mediation                     | `bash MediationAnalysis_SexHormones/00-MediationAnalysis_SexHormones-Pipeline.sh`         |
 | `MediationAnalysis_Metabolome`      | Metabolome mediation and colocalization   | `bash MediationAnalysis_Metabolome/00-MediationAnalysis_Metabolome-Pipeline.sh`           |
