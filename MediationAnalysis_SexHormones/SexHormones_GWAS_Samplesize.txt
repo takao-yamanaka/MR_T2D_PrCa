@@ -1,0 +1,5 @@
+population	category	trait	filename_prefix	sample_size
+EUR	sex_hormones	total_testosterone	EUR_TotalT	194453
+EUR	sex_hormones	bioavailable_testosterone	EUR_BioavailableT	178782
+EUR	sex_hormones	SHBG	EUR_SHBG	180726
+EUR	sex_hormones	estradiol	EUR_E2	206927
