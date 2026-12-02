@@ -1,36 +1,17 @@
-mediation_analysis_ref_files_dir="ReferenceData/CLSA"
+# CLSA plasma metabolite GWAS (European ancestry; Chen et al. 2023, PMID 36635386): the 1,091 metabolites of the analysis,
+# listed in 11_TwoStepMR_Metabolites/CLSA_Metabolites.tsv (column CLSA_GCST), harmonised files from the GWAS Catalog FTP.
+# Output: Sumstats/Metabolome/CLSA/Original/<GCST>.h.tsv.gz (files that are already there are skipped)
 original_sumstats_dir="Sumstats/Metabolome/CLSA/Original"
+metabolite_list="11_TwoStepMR_Metabolites/CLSA_Metabolites.tsv"
+ftp="https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics"
 
-mkdir -p $mediation_analysis_ref_files_dir $original_sumstats_dir
-
-
-# Download List of Metabolites
-aria2c -x 16 -s 16 \
-    -d $mediation_analysis_ref_files_dir \
-    -o "CLSA_GWAScatalog_data.tsv" \
-    "https://www.ebi.ac.uk/gwas/api/v2/publications/36635386/studies/download?fullPvalueSet=true"
-
-# Metabolite ID–Name Mapping
-(
-  awk -F'\t' 'NR==1 { print $2 "\t" $6 "\t" $12 }' "${mediation_analysis_ref_files_dir}/CLSA_GWAScatalog_data.tsv"  # Header
-
-  awk -F'\t' 'NR > 1 {
-    if ($2 ~ /^GCST[0-9]+$/) {
-      id = substr($2, 5) + 0
-      if (id >= 90199621 && id <= 90201020) {   # Accession number of European data
-        gsub(/"/, "", $6);
-        gsub(/"/, "", $12);
-        print $2, $6, $12
-      }
-    }
-  }' OFS='\t' "${mediation_analysis_ref_files_dir}/CLSA_GWAScatalog_data.tsv" | sort -k1,1
-) > "${mediation_analysis_ref_files_dir}/CLSA_Metabolite_ID_Name.txt"
+mkdir -p "$original_sumstats_dir"
 
 
-
-# Download GWAS Summary Statistics for Metabolites
-tail -n +2 ${mediation_analysis_ref_files_dir}/CLSA_Metabolite_ID_Name.txt | cut -f1,3 | while IFS=$'\t' read -r Metabolite_ID gwas_catalog_path; do
-    file_name="${Metabolite_ID}.h.tsv.gz"
+# Download GWAS summary statistics for metabolites
+failed=0
+while read -r gcst; do
+    file_name="${gcst}.h.tsv.gz"
     output_path="${original_sumstats_dir}/${file_name}"
 
     if [ -f "$output_path" ]; then
@@ -38,10 +19,19 @@ tail -n +2 ${mediation_analysis_ref_files_dir}/CLSA_Metabolite_ID_Name.txt | cut
         continue
     fi
 
+    # GWAS Catalog folders hold 1,000 accessions each (e.g. GCST90199001-GCST90200000)
+    n=$((10#${gcst#GCST}))
+    first=$(( (n - 1) / 1000 * 1000 + 1 ))
+    folder=$(printf "GCST%08d-GCST%08d" "$first" $((first + 999)))
+
     aria2c -x 16 -s 16 -c \
         -d "$original_sumstats_dir" \
         -o "$file_name" \
-        "${gwas_catalog_path}/harmonised/${Metabolite_ID}.h.tsv.gz"
+        "${ftp}/${folder}/${gcst}/harmonised/${file_name}" || failed=$((failed + 1))
 
-done
+done < <(awk -F'\t' 'NR == 1 { for (i = 1; i <= NF; i++) if ($i == "CLSA_GCST") col = i; next } { print $col }' "$metabolite_list")
 
+if [ "$failed" -gt 0 ]; then
+    echo "Error: ${failed} file(s) could not be downloaded; run the script again to resume." >&2
+    exit 1
+fi
