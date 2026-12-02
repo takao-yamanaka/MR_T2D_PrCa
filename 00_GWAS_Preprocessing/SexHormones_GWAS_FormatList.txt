@@ -1,0 +1,5 @@
+population	category	trait	filename_prefix	SNP_col	chr_col	pos_col	EA_col	NEA_col	EAF_col	beta_col	se_col	pval_col
+EUR	sex_hormones	total_testosterone	EUR_TotalT	hm_rsid	hm_chrom	hm_pos	effect_allele	other_allele	effect_allele_frequency	beta	standard_error	p_value
+EUR	sex_hormones	bioavailable_testosterone	EUR_BioavailableT	hm_rsid	hm_chrom	hm_pos	effect_allele	other_allele	effect_allele_frequency	beta	standard_error	p_value
+EUR	sex_hormones	SHBG	EUR_SHBG	hm_rsid	hm_chrom	hm_pos	effect_allele	other_allele	effect_allele_frequency	beta	standard_error	p_value
+EUR	sex_hormones	estradiol	EUR_E2	hm_rsid	hm_chrom	hm_pos	effect_allele	other_allele	effect_allele_frequency	beta	standard_error	p_value

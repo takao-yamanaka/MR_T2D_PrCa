@@ -1,0 +1,100 @@
+library(TwoSampleMR)
+library(vroom)
+library(dplyr)
+
+
+# Variable and directory settings
+exposure_dir <- "07_ReverseMR_CohortSubtraction/ExposureData"
+outcome_dir <- "07_ReverseMR_CohortSubtraction/OutcomeData"
+results_dir <- "07_ReverseMR_CohortSubtraction/Results"
+
+subdirs <- c("Data", "MR")
+
+for (subd in subdirs) {
+  dir.create(file.path(results_dir, subd), recursive = TRUE, showWarnings = FALSE)
+}
+
+
+add_odds_ratios_per_doubling <- function(dt){
+  dt$or <- exp(dt$b)
+  dt$or_lci95 <- exp(dt$b - 1.96 * dt$se)
+  dt$or_uci95 <- exp(dt$b + 1.96 * dt$se)
+  dt$beta_per_doubling <- dt$b * log(2)
+  dt$se_per_doubling <- dt$se * log(2)
+  dt$or_per_doubling <- exp(dt$beta_per_doubling)
+  dt$or_lci95_per_doubling <- exp(dt$beta_per_doubling - 1.96 * dt$se_per_doubling)
+  dt$or_uci95_per_doubling <- exp(dt$beta_per_doubling + 1.96 * dt$se_per_doubling)
+  return(dt)
+}
+
+# ============
+# Perform MR #
+# ============
+exposure_file <- file.path(exposure_dir, "EASMeta_minus_BBJ_corrected_PrCa_ExposureData.txt")
+outcome_file  <- file.path(outcome_dir, "T2D_EASMeta_minus_BBJ_corrected_OutcomeData_withProxy_EASMeta_minus_BBJ_corrected_PrCaIVs.txt")
+
+# Exposure data
+exposure_dat <- read_exposure_data(filename = exposure_file,
+                                   sep = "\t",
+                                   snp_col = "SNP",
+                                   beta_col = "beta",
+                                   se_col = "se",
+                                   effect_allele_col = "EA",
+                                   other_allele_col = "NEA",
+                                   eaf_col = "EAF",
+                                   pval_col = "pval")
+
+exposure_dat$exposure <- "PrCa"
+exposure_dat$id.exposure <- "PrCa"
+
+# Outcome data
+outcome_dat <- vroom(outcome_file,
+                     col_types = cols(
+                       effect_allele.outcome = col_character(),
+                       other_allele.outcome = col_character(),
+                       proxy_snp.outcome = col_character(),
+                       target_a1.outcome = col_character(),
+                       target_a2.outcome = col_character(),
+                       proxy_a1.outcome = col_character(),
+                       proxy_a2.outcome = col_character(),
+                       proxy_r2.outcome = col_double()
+                     ))
+
+outcome_dat$outcome <- "T2D"
+outcome_dat$id.outcome <- "T2D"
+
+# Harmonise data
+harmonised_dat <- harmonise_data(exposure_dat, outcome_dat) %>%
+  mutate(Fstat = (beta.exposure / se.exposure)^2)
+
+# Save the harmonised data of IVs used in MR analysis
+harmonised_formatted <- harmonised_dat %>%
+      filter(mr_keep == TRUE) %>%
+      select(SNP, effect_allele.exposure, other_allele.exposure, effect_allele.outcome, other_allele.outcome,
+             proxy.outcome, proxy_snp.outcome, proxy_effect_allele.outcome = proxy_a1.outcome, proxy_other_allele.outcome = proxy_a2.outcome,
+             eaf.exposure, beta.exposure, se.exposure, pval.exposure,
+             eaf.outcome, beta.outcome, se.outcome, pval.outcome, Fstat)
+
+write.table(harmonised_formatted,
+            file = file.path(results_dir,
+                            "Data",
+                            "EASMeta_minus_BBJ_PrCa_T2D_Data.txt"),
+            sep='\t', quote=F, row.names=F)
+
+
+  # Perform MR analysis
+MR <- mr(harmonised_dat, method_list=c("mr_ivw") )
+OR <- add_odds_ratios_per_doubling(MR)
+
+# Save the MR results
+OR_formatted <- OR %>%
+  select(exposure, outcome, method, nsnp,
+         beta = b, se, beta_per_doubling, se_per_doubling,
+         or_per_doubling, or_lci95_per_doubling, or_uci95_per_doubling, pval)
+
+
+write.table(OR_formatted,
+            file = file.path(results_dir,
+                            "MR",
+                            "EASMeta_minus_BBJ_PrCa_T2D_MR.txt"),
+            sep='\t', quote=F, row.names=F)

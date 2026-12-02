@@ -1,0 +1,5 @@
+population	category	trait	PMID	sample_size	download_URL	file_name
+EUR	SexHormones	total_testosterone	32042192	194453	https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90012001-GCST90013000/GCST90012113/harmonised/32042192-GCST90012113-EFO_0004908.h.tsv.gz	EUR_TotalT_GWAS.txt.gz
+EUR	SexHormones	bioavailable_testosterone	32042192	178782	https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90012001-GCST90013000/GCST90012103/harmonised/32042192-GCST90012103-EFO_0004908.h.tsv.gz	EUR_BioavailableT_GWAS.txt.gz
+EUR	SexHormones	SHBG	32042192	180726	https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90012001-GCST90013000/GCST90012109/harmonised/32042192-GCST90012109-EFO_0004696.h.tsv.gz	EUR_SHBG_GWAS.txt.gz
+EUR	SexHormones	estradiol	32042192	206927	https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90012001-GCST90013000/GCST90012105/harmonised/32042192-GCST90012105-EFO_0004697.h.tsv.gz	EUR_E2_GWAS.txt.gz

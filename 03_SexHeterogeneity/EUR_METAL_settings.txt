@@ -1,0 +1,12 @@
+SCHEME STDERR  
+
+MARKER SNP
+ALLELE EA NEA
+EFFECT beta
+PVALUE pval
+STDERR se
+PROCESS 03_SexHeterogeneity/Sumstats_T2DGGI_IVs/EUR_Male_T2DGGI_IVs.txt
+PROCESS 03_SexHeterogeneity/Sumstats_T2DGGI_IVs/EUR_Female_T2DGGI_IVs.txt
+
+OUTFILE 03_SexHeterogeneity/METAL/EUR_T2DGGI_IVs_Sex_Meta_ .txt
+ANALYZE HETEROGENEITY
