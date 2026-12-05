@@ -60,10 +60,9 @@ python 00_GWAS_Preprocessing/Format_PrCa_BBJ_Sumstats.py
 # T2D, sex-stratified
 python 00_GWAS_Preprocessing/Format_T2D_DIAMANTE_Sumstats.py
 python 00_GWAS_Preprocessing/Format_T2D_AGEN_Sumstats.py
-# Cardiometabolic traits (incl. correction of 11 UK Biobank files whose effect and other alleles are swapped)
+# Cardiometabolic traits
 python 00_GWAS_Preprocessing/Format_CardioMetabolic_Sumstats_1.py
 python 00_GWAS_Preprocessing/Format_CardioMetabolic_Sumstats_2.py
-bash   00_GWAS_Preprocessing/Correct_CardioMetabolic_SwappedAlleles.sh
 # Sex hormone-related traits
 python 00_GWAS_Preprocessing/Format_SexHormones_Sumstats.py
 # Plasma proteins (UKB-PPP) and metabolites (CLSA)

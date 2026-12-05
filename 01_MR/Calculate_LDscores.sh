@@ -9,7 +9,7 @@ for pop in EUR EAS AFR AMR; do
     mkdir -p ReferenceData/1kg.v3_with_cms/$pop
 
     for chr in {1..22}; do
-        plink --bfile ReferenceData/1kg.v3/$pop --cm-map ReferenceData/1000GP_Phase3/genetic_map_chr@_combined_b37.txt --chr $chr --make-bed --out ReferenceData/1kg.v3_with_cms/$pop/$chr
+        ReferenceData/plink_linux_x86_64_20241022/plink --bfile ReferenceData/1kg.v3/$pop --cm-map ReferenceData/1000GP_Phase3/genetic_map_chr@_combined_b37.txt --chr $chr --make-bed --out ReferenceData/1kg.v3_with_cms/$pop/$chr
     done
 
 done

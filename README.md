@@ -114,6 +114,9 @@ T2D and BMI GWASs to `02_MVMR_BMI/CommonSNPs/`. Logs of 10 and 11 are in their `
 - `Sumstats/<data set>/Processed/`: formatted summary statistics (`SNP chr pos EA NEA EAF beta se pval N MLOG10P`, GRCh38; some
   data sets lack individual columns), produced by `00_GWAS_Preprocessing`. Large data sets can be kept elsewhere
   (`PROTEIN_GWAS_DIR` for UKB-PPP, `CLSA_GWAS_DIR` for CLSA).
+  The 11 UK Biobank GWASs of PMID 39789286 (GWAS Catalog GCST90468xxx; EUR APOA, APOB, AST, BFP, BMR, HC, HbA1c, IGF1, TFP,
+  Tbil and WC) are used as downloaded: the current files report beta and EAF for `effect_allele`. The copies used for the
+  paper (downloaded in May 2025) reported them for `other_allele` and were used with `EA` and `NEA` swapped.
 - `ReferenceData/1kg.v3/<POP>`: 1000 Genomes phase 3 PLINK files per ancestry (<http://fileserve.mrcieu.ac.uk/ld/1kg.v3.tgz>) for
   LD clumping; `ReferenceData/1kg.v3_GRCh38/EUR` for colocalisation (`python common/Create_1kg_GRCh38_PLINK.py --pop EUR`).
 - `ReferenceData/1kg.v3_ldsc/<POP>`: LD scores for MRlap (`01_MR/Calculate_LDscores.sh`) and `w_hm3.snplist`.

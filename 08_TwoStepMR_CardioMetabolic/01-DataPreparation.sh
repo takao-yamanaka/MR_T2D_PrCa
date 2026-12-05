@@ -1,7 +1,7 @@
 # ====================
 # Directory settings #
 # ====================
-mediator_GWAS_dir="Sumstats/CardioMetabolic/Processed/Final_AlleleCorrected"
+mediator_GWAS_dir="Sumstats/CardioMetabolic/Processed/Final"
 mediator_GWS_SNPs_dir="08_TwoStepMR_CardioMetabolic/GWS_SNPs"
 mediator_IV_file_dir="08_TwoStepMR_CardioMetabolic/IVs"
 
